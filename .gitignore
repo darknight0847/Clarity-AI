@@ -1,0 +1,22 @@
+# Environments
+venv/
+env/
+.env
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite3
+clarity_ai_production.db
+
+# Generated Data
+data/mock_banking_complaints.csv
+
+# Frontend Dashboard
+dashboard/node_modules/
+dashboard/dist/
+.DS_Store
+
+# Models Cache
+cache/
