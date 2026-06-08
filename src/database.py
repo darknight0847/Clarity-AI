@@ -1,11 +1,20 @@
 from sqlalchemy import create_engine, Column, Integer, String, Float, ForeignKey, DateTime
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 from datetime import datetime
+import os
 
-# For production, change this string to: "postgresql://user:pass@localhost/dbname"
-SQLALCHEMY_DATABASE_URL = "sqlite:///./clarity_ai_production.db"
+# Read DATABASE_URL from environment. 
+# - In Docker: set to postgresql://user:pass@postgres:5432/clarity_ai via .env.docker
+# - Locally (uvicorn dev): falls back to SQLite, preserving your existing workflow.
+SQLALCHEMY_DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./clarity_ai_production.db"
+)
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+# SQLite requires the check_same_thread arg; PostgreSQL does not (and will error if passed).
+connect_args = {"check_same_thread": False} if SQLALCHEMY_DATABASE_URL.startswith("sqlite") else {}
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=connect_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
@@ -30,6 +39,8 @@ class Ticket(Base):
     sanitized_text = Column(String)
     workflow_category = Column(String)
     urgency_metric = Column(Float)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    similarity_score = Column(Float, default=0.0)
     
     # Foreign Key linking to the parent issue found by Layer 3 (FAISS)
     cluster_id = Column(Integer, ForeignKey("systemic_clusters.id"))

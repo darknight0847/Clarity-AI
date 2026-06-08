@@ -1,31 +1,69 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Layers, Database, AlertTriangle, Activity, CheckCircle2, 
-  Sparkles, Zap, Clock, ShieldAlert, ChevronRight, Terminal
+  Sparkles, Zap, Clock, ShieldAlert, ChevronRight, Terminal, LogOut, User
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import VectorClusterGraph3D from './components/VectorClusterGraph3D';
+import LoginPage from './components/LoginPage';
+
+// Single source of truth for the backend API URL.
+const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
 export default function App() {
   const [clusters, setClusters] = useState([]);
   const [feed, setFeed] = useState([]);
-  const [analytics, setAnalytics] = useState([{ metric: 'Live Data', UPI: 0, Cards: 0, Loans: 0 }]);
+  const [analytics, setAnalytics] = useState([]);
   const [isFetching, setIsFetching] = useState(true);
-  const [activeTab, setActiveTab] = useState("clusters"); // "clusters" | "analytics" | "simulation"
+  const [activeTab, setActiveTab] = useState("clusters");
+
+  // Auth state — read from localStorage on initial mount for session persistence
+  const [token, setToken] = useState(() => localStorage.getItem('clarity_token') || null);
+  const [currentUser, setCurrentUser] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('clarity_user')) || null; } catch { return null; }
+  });
 
   // Simulator states
-  const [simCategory, setSimCategory] = useState("UPI");
-  const [simText, setSimText] = useState("UPI transaction failed at merchant store, money debited from account but status shows pending.");
+  const [simText, setSimText] = useState("");
   const [simulating, setSimulating] = useState(false);
 
-  const sampleComplaints = {
-    UPI: "UPI transaction failed at merchant store, money debited from account but status shows pending.",
-    Cards: "Credit card charge detected from unknown location, suspicious fraud activity on my account.",
-    Loans: "Home loan interest rate changed drastically without sending official prior notification."
+  // Helper: builds the Authorization header for every protected fetch call
+  const authHeaders = () => ({
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${token}`
+  });
+
+  // Helper: handle 401 — token expired or invalid → force re-login
+  const handleUnauthorized = () => {
+    localStorage.removeItem('clarity_token');
+    localStorage.removeItem('clarity_user');
+    setToken(null);
+    setCurrentUser(null);
   };
+
+  const handleLoginSuccess = (newToken, user) => {
+    setToken(newToken);
+    setCurrentUser(user);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('clarity_token');
+    localStorage.removeItem('clarity_user');
+    setToken(null);
+    setCurrentUser(null);
+  };
+
+  // If not authenticated, render the Login page instead of the dashboard
+  if (!token) {
+    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+  }
 
   const fetchLiveDashboardData = async () => {
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/v1/dashboard/clusters');
+      const response = await fetch(`${API_BASE}/api/v1/dashboard/clusters`, {
+        headers: authHeaders()
+      });
+      if (response.status === 401) { handleUnauthorized(); return; }
       if (response.ok) {
         const data = await response.json();
         setClusters(data.clusters || []);
@@ -48,12 +86,12 @@ export default function App() {
 
   const handleEscalate = async (clusterId) => {
     try {
-      const response = await fetch(`http://127.0.0.1:8000/api/v1/dashboard/clusters/${clusterId}/escalate`, {
-        method: "POST"
+      const response = await fetch(`${API_BASE}/api/v1/dashboard/clusters/${clusterId}/escalate`, {
+        method: "POST",
+        headers: authHeaders()
       });
-      if (response.ok) {
-        fetchLiveDashboardData();
-      }
+      if (response.status === 401) { handleUnauthorized(); return; }
+      if (response.ok) fetchLiveDashboardData();
     } catch (err) {
       console.error("Failed to escalate cluster:", err);
     }
@@ -61,12 +99,12 @@ export default function App() {
 
   const handleResolve = async (clusterId) => {
     try {
-      const response = await fetch(`http://127.0.0.1:8000/api/v1/dashboard/clusters/${clusterId}/resolve`, {
-        method: "POST"
+      const response = await fetch(`${API_BASE}/api/v1/dashboard/clusters/${clusterId}/resolve`, {
+        method: "POST",
+        headers: authHeaders()
       });
-      if (response.ok) {
-        fetchLiveDashboardData();
-      }
+      if (response.status === 401) { handleUnauthorized(); return; }
+      if (response.ok) fetchLiveDashboardData();
     } catch (err) {
       console.error("Failed to resolve cluster:", err);
     }
@@ -76,16 +114,15 @@ export default function App() {
     if (!simText.trim()) return;
     setSimulating(true);
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/v1/dashboard/simulate", {
+      const response = await fetch(`${API_BASE}/api/v1/dashboard/simulate`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category: simCategory, text: simText })
+        headers: authHeaders(),
+        body: JSON.stringify({ text: simText })
       });
+      if (response.status === 401) { handleUnauthorized(); return; }
       if (response.ok) {
-        // Fetch new data and set a fresh sample complaint text for the selected category
         fetchLiveDashboardData();
-        const freshTemplate = sampleComplaints[simCategory];
-        setSimText(freshTemplate);
+        setSimText("");
       }
     } catch (err) {
       console.error("Failed to simulate ticket:", err);
@@ -95,8 +132,7 @@ export default function App() {
   };
 
   // Dynamic calculations for KPI cards
-  const analyticsData = analytics[0] || { UPI: 0, Cards: 0, Loans: 0 };
-  const totalTickets = (analyticsData.UPI || 0) + (analyticsData.Cards || 0) + (analyticsData.Loans || 0);
+  const totalTickets = analytics.reduce((sum, item) => sum + (item.volume || 0), 0);
   const activeClustersCount = clusters.length;
   
   const totalClusteredTickets = clusters.reduce((sum, c) => sum + (c.ticketCount || 0), 0);
@@ -141,6 +177,29 @@ export default function App() {
             <div className={`w-2 h-2 rounded-full ${activeClustersCount > 0 ? "bg-rose-500" : "bg-emerald-500"}`}></div> 
             {activeClustersCount > 0 ? "Action Required" : "System Healthy"}
           </div>
+          {/* User info + Logout */}
+          {currentUser && (
+            <div className="flex items-center gap-3 border-l border-slate-800 pl-4">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center">
+                  <User size={12} className="text-indigo-400" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-white">{currentUser.username}</p>
+                  <p className="text-[10px] text-slate-500 uppercase tracking-wider">{currentUser.role}</p>
+                </div>
+              </div>
+              <button
+                id="logout-button"
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-400 transition-colors px-2 py-1.5 rounded-lg hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 cursor-pointer"
+                title="Sign out"
+              >
+                <LogOut size={13} />
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
@@ -196,25 +255,26 @@ export default function App() {
             )}
 
             {activeTab === "analytics" && (
-              <div className="bg-[#131B2F] border border-slate-800/80 p-8 rounded-2xl shadow-xl">
-                <div className="mb-6">
-                  <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <Activity className="text-indigo-400" size={22} /> System Volume Analytics
-                  </h2>
-                  <p className="text-sm text-slate-400 mt-1">Real-time incoming complaint channel metrics</p>
+              <div className="space-y-6">
+                <div className="bg-[#131B2F] border border-slate-800/80 p-8 rounded-2xl shadow-xl">
+                  <div className="mb-6">
+                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                      <Activity className="text-indigo-400" size={22} /> System Volume Analytics
+                    </h2>
+                    <p className="text-sm text-slate-400 mt-1">Real-time dynamic category distribution driven by NLP</p>
+                  </div>
+                  
+                  <div className="flex justify-center w-full py-6 bg-[#0D1326]/50 rounded-xl border border-slate-800/50 p-4">
+                    <BarChart width={700} height={350} data={analytics}>
+                      <XAxis dataKey="name" stroke="#94a3b8" tick={{ fontSize: 12, fill: '#cbd5e1' }} interval={0} angle={-15} textAnchor="end" />
+                      <YAxis stroke="#94a3b8" />
+                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#fff' }} cursor={{ fill: '#1e293b' }} />
+                      <Bar dataKey="volume" fill="#6366f1" name="Total Tickets" radius={[6, 6, 0, 0]} />
+                    </BarChart>
+                  </div>
                 </div>
-                
-                <div className="flex justify-center w-full py-6 bg-[#0D1326]/50 rounded-xl border border-slate-800/50 p-4">
-                  <BarChart width={700} height={350} data={analytics}>
-                    <XAxis dataKey="metric" stroke="#94a3b8" />
-                    <YAxis stroke="#94a3b8" />
-                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#fff' }} />
-                    <Legend />
-                    <Bar dataKey="UPI" fill="#6366f1" name="UPI / Net Banking" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="Cards" fill="#f59e0b" name="Credit Cards" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="Loans" fill="#10b981" name="Loans / Mortgages" radius={[6, 6, 0, 0]} />
-                  </BarChart>
-                </div>
+
+                <VectorClusterGraph3D clusters={clusters} />
               </div>
             )}
 
@@ -229,29 +289,7 @@ export default function App() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                   <div className="space-y-4">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Select Ingestion Category</label>
-                      <div className="flex gap-3">
-                        {["UPI", "Cards", "Loans"].map((cat) => (
-                          <button
-                            key={cat}
-                            onClick={() => {
-                              setSimCategory(cat);
-                              setSimText(sampleComplaints[cat]);
-                            }}
-                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all border cursor-pointer ${
-                              simCategory === cat 
-                                ? "bg-indigo-500/20 border-indigo-500 text-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.15)]" 
-                                : "bg-[#0D1326]/50 border-slate-800 text-slate-400 hover:border-slate-700"
-                            }`}
-                          >
-                            {cat}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
+                    <div className="col-span-full md:col-span-1">
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Complaint Text</label>
                       <textarea
                         rows={4}
@@ -373,8 +411,10 @@ function ClusterCard({ cluster, onEscalate, onResolve }) {
           <span className="bg-slate-800/80 border border-slate-700 text-slate-300 text-xs px-2.5 py-1 rounded-md font-mono">Cluster #{cluster.id}</span>
           {isEscalated ? (
             <span className="bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs px-2.5 py-1 rounded-md font-bold animate-pulse">Escalated to Engineering</span>
+          ) : cluster.status === "Pending_Authorization" ? (
+            <span className="bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-md font-bold animate-pulse">Pending Authorization</span>
           ) : (
-            <span className="bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-md font-bold">Open</span>
+            <span className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-2.5 py-1 rounded-md font-bold">Open</span>
           )}
         </div>
         <div className="text-right">
@@ -408,9 +448,11 @@ function ClusterCard({ cluster, onEscalate, onResolve }) {
         {!isEscalated && (
           <button 
             onClick={onEscalate}
-            className="bg-amber-500 hover:bg-amber-400 text-amber-950 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-[0_0_15px_rgba(245,158,11,0.3)] cursor-pointer"
+            disabled={cluster.ticketCount < 3}
+            className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${cluster.ticketCount >= 3 ? 'bg-amber-500 hover:bg-amber-400 text-amber-950 shadow-[0_0_15px_rgba(245,158,11,0.3)] cursor-pointer' : 'bg-slate-800 text-slate-600 border border-slate-700 cursor-not-allowed opacity-70'}`}
+            title={cluster.ticketCount < 3 ? "Requires 3 tickets to unlock synthesis" : ""}
           >
-            <Zap size={16}/> Trigger GenAI Synthesis
+            <Zap size={16}/> {cluster.status === "Pending_Authorization" ? "Authorize GenAI Synthesis" : "Trigger GenAI Synthesis"}
           </button>
         )}
         <button 

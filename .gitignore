@@ -20,3 +20,4 @@ dashboard/dist/
 
 # Models Cache
 cache/
+faiss.index

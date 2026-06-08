@@ -23,9 +23,12 @@ def mask_pii(text: str) -> str:
     text = re.sub(r'\b\d{13,16}\b', '[ACCOUNT_REDACTED]', text)
     
     # 5. Mask Names using spaCy Named Entity Recognition
-    doc = nlp(text)
+    # Convert to Title Case temporarily so spaCy can detect lowercase names
+    doc = nlp(text.title())
     for ent in doc.ents:
         if ent.label_ == "PERSON":
-            text = text.replace(ent.text, '[NAME_REDACTED]')
+            # Replace the matched name case-insensitively in the original text
+            pattern = re.compile(re.escape(ent.text), re.IGNORECASE)
+            text = pattern.sub('[NAME_REDACTED]', text)
             
     return text
