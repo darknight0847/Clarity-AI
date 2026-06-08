@@ -31,55 +31,44 @@ In enterprise banking and fintech operations, service disruptions (such as payme
 The following sequence illustrates the event ingestion lifecycle as a ticket transitions through the 4-layer platform architecture:
 
 ```mermaid
-graph TD
-    %% Define styles
-    classDef layerStyle fill:#131B2F,stroke:#3b82f6,stroke-width:2px,color:#fff;
-    classDef dbStyle fill:#0F172A,stroke:#10b981,stroke-width:2px,color:#fff;
-    classDef extStyle fill:#1E1B4B,stroke:#8b5cf6,stroke-width:2px,color:#fff;
+graph LR
+    %% Style Definitions
+    classDef layerStyle fill:#131B2F,stroke:#3b82f6,stroke-width:1.5px,color:#fff;
+    classDef dbStyle fill:#0f172a,stroke:#10b981,stroke-width:1.5px,color:#fff;
+    classDef uiStyle fill:#1e1b4b,stroke:#8b5cf6,stroke-width:1.5px,color:#fff;
 
-    %% Ingestion Boundary
-    subgraph L1 [Layer 1: Secure Ingestion Gateway]
-        direction TB
-        A[Customer Complaint Payload] -->|HTTP POST /ingest| B[FastAPI Webhook Gateway]
-        B --> C[PII Masker: Regex + spaCy NER]
-        C -->|Sanitized Event| D[Mock Kafka Queue: Async Background Task]
-    end
-    
-    %% AI Boundary
-    subgraph L2 [Layer 2: AI Intelligence Pipeline]
-        direction TB
-        D -->|Event Consumption| E[Pipeline Worker]
-        E --> F[FinBERT Sentiment: yiyanghkust/finbert-tone]
-        E --> G[Zero-Shot Intent Classifier: distilbart-mnli-12-3]
-        F -->|Extracts Financial Urgency| H[Enriched Event Payload]
-        G -->|Maps Category UPI / Cards / Loans| H
+    %% Data Flow
+    subgraph L1 [Layer 1: Secure Ingestion]
+        A[Complaint Payload] --> B[FastAPI Gateway]
+        B --> C[PII Masker]
+        C --> D[Async Kafka Queue]
     end
 
-    %% Vector Boundary
-    subgraph L3 [Layer 3: Vector Core - Semantic Deduplication]
-        direction TB
-        H --> I[Sentence-BERT: all-MiniLM-L6-v2]
-        I -->|384D Dense Vector| J[L2 Normalization]
-        J --> K[FAISS IndexFlatIP Search]
-        K -->|Dual-Threshold Check| L{Score >= 0.68?}
-        L -->|Yes: Duplicate| M[Map to Existing Systemic Cluster]
-        L -->|No: New Issue| N[Initialize Brand New Cluster]
+    subgraph L2 [Layer 2: AI Pipeline]
+        E[Worker] --> F[FinBERT Sentiment]
+        E --> G[Zero-Shot Classifier]
+        F & G --> H[Enriched Event]
     end
 
-    %% Storage & GenAI Boundary
-    subgraph L4 [Layer 4: Relational Storage & Decision Engine]
-        direction TB
-        M --> O[(ACID Database: SQLite/PostgreSQL)]
-        N --> O
-        O --> P[DecisionEngine Daemon]
-        P -->|Cluster Size >= 3| Q[GenAI Incident Report Synthesizer]
-        Q -->|Escalate Status| R[SOC Command Console UI]
+    subgraph L3 [Layer 3: Vector Core]
+        I[Sentence-BERT] --> J[FAISS Search]
+        J --> K{Duplicate?}
     end
 
-    %% Styling Application
+    subgraph L4 [Layer 4: Storage & GenAI]
+        L[(SQLite DB)] --> M[Decision Engine]
+        M --> N[GenAI Report Synthesizer]
+    end
+
+    D --> E
+    H --> I
+    K -->|Yes / No| L
+    N --> O[SOC Command Console]
+
     class L1,L2,L3,L4 layerStyle;
-    class O dbStyle;
-    class R extStyle;
+    class L5,L2_L5 dbStyle;
+    class L dbStyle;
+    class O uiStyle;
 ```
 
 ---
