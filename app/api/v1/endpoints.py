@@ -34,9 +34,11 @@ def is_english(text: str) -> bool:
 # Initialize ML models globally for the simulator endpoint
 from src.models.classifier import IntentClassifier
 from src.embedding_engine import DeduplicationEngine
+from src.models.sentiment import SentimentAnalyzer
 
 intent_classifier = IntentClassifier()
 dedup_engine = DeduplicationEngine()
+sentiment_analyzer = SentimentAnalyzer()
 # Define the expected JSON payload schema
 class ComplaintPayload(BaseModel):
     channel: str
@@ -76,29 +78,95 @@ async def ingest_complaint(payload: ComplaintPayload, background_tasks: Backgrou
         "message": "Payload secured and queued."
     }
 
+def process_and_cluster_ticket(db, ticket_id: str, raw_text: str, channel: str = "Web App", region: str = "Mumbai", branch_code: str = None) -> Ticket:
+    # 0. Mask PII
+    sanitized_text = mask_pii(raw_text)
+    
+    # 1. NLP Classification
+    classification = intent_classifier.classify(sanitized_text)
+    workflow_category = classification["workflow_category"]
+    
+    # 2. Get specific cluster name and bucket
+    specific_name, bucket_id = get_specific_cluster_info(sanitized_text, workflow_category)
+    
+    # 3. FAISS Vector Deduplication
+    dedup_result = dedup_engine.check_duplicate(ticket_id, sanitized_text, category=workflow_category)
+    
+    # 4. Sentiment Urgency
+    sentiment_data = sentiment_analyzer.get_urgency(sanitized_text)
+    urgency = sentiment_data["urgency_metric"]
+    
+    cluster = None
+    
+    # Scenario A: FAISS found a duplicate matched ticket
+    if dedup_result["is_duplicate"] and dedup_result["matched_ticket_id"]:
+        matched_ticket = db.query(Ticket).filter(Ticket.id == dedup_result["matched_ticket_id"]).first()
+        if matched_ticket and matched_ticket.cluster_id:
+            potential_cluster = db.query(SystemicCluster).filter(SystemicCluster.id == matched_ticket.cluster_id).first()
+            if potential_cluster and potential_cluster.status != "Resolved":
+                cluster = potential_cluster
+    
+    # Scenario B: Fallback active cluster semantic routing
+    if not cluster:
+        active_clusters = db.query(SystemicCluster).filter(SystemicCluster.status != "Resolved").all()
+        for ac in active_clusters:
+            if ac.cluster_name == specific_name:
+                cluster = ac
+                break
+                
+    # Scenario C: Create a new cluster
+    if not cluster:
+        cluster = SystemicCluster(
+            cluster_name=specific_name,
+            status="Open",
+            llm_summary="Pending analysis..."
+        )
+        db.add(cluster)
+        db.commit()
+        db.refresh(cluster)
+        
+    new_ticket = Ticket(
+        id=ticket_id,
+        sanitized_text=sanitized_text,
+        workflow_category=workflow_category,
+        urgency_metric=urgency,
+        cluster_id=cluster.id,
+        similarity_score=dedup_result.get("similarity_score", 0.0)
+    )
+    db.add(new_ticket)
+    db.commit()
+    
+    # Trigger Decision Engine analysis
+    from src.decision_engine import DecisionEngine
+    DecisionEngine().analyze_cluster(cluster.id)
+    
+    return new_ticket
+
+
 @router.post("/tickets")
 async def stress_test_ingestion(payload: dict):
-    """Temporary endpoint to handle the stress test flood and write to DB."""
+    """Endpoint to handle stress test payloads, run full routing and deduplication."""
     db = SessionLocal()
     try:
         text = payload.get("customer_text", "")
         ticket_id = payload.get("ticket_id", f"STRESS-{str(uuid.uuid4())[:8]}")
         
-        # Deduce category from text to make the charts look good
-        category = "UPI"
-        if "card" in text.lower(): category = "Cards"
-        elif "loan" in text.lower(): category = "Loans"
+        # Check language
+        if not is_english(text):
+            return {"status": "ignored", "message": "Non-English text ignored."}
+            
+        metadata = payload.get("metadata", {})
+        channel = metadata.get("channel", "Web App")
+        region = metadata.get("location", "Mumbai")
         
-        new_ticket = Ticket(
-            id=ticket_id,
-            sanitized_text=text,
-            workflow_category=category,
-            urgency_metric=0.8,
-            cluster_id=None # Unclustered raw metrics
+        new_ticket = process_and_cluster_ticket(
+            db, 
+            ticket_id, 
+            text, 
+            channel=channel, 
+            region=region
         )
-        db.add(new_ticket)
-        db.commit()
-        return {"status": "ok"}
+        return {"status": "ok", "ticket_id": ticket_id, "cluster_id": new_ticket.cluster_id}
     except Exception as e:
         db.rollback()
         return {"error": str(e)}
@@ -264,67 +332,8 @@ def simulate_ticket(payload: SimulationPayload, current_user: dict = Depends(get
     db = SessionLocal()
     try:
         ticket_id = f"SIM-{random.randint(100000, 999999)}"
-        
-        # 0. Mask PII synchronously
-        sanitized_text = mask_pii(payload.text)
-        
-        # 1. NLP Classification
-        classification = intent_classifier.classify(sanitized_text)
-        workflow_category = classification["workflow_category"]
-        
-        # 2. Get specific cluster name and bucket
-        specific_name, bucket_id = get_specific_cluster_info(sanitized_text, workflow_category)
-        
-        # 3. FAISS Vector Deduplication (passing workflow_category to enable category-aware thresholding)
-        dedup_result = dedup_engine.check_duplicate(ticket_id, sanitized_text, category=workflow_category)
-        
-        cluster = None
-        
-        # Scenario A: FAISS found a duplicate matched ticket
-        if dedup_result["is_duplicate"] and dedup_result["matched_ticket_id"]:
-            matched_ticket = db.query(Ticket).filter(Ticket.id == dedup_result["matched_ticket_id"]).first()
-            if matched_ticket and matched_ticket.cluster_id:
-                potential_cluster = db.query(SystemicCluster).filter(SystemicCluster.id == matched_ticket.cluster_id).first()
-                # ONLY route to this cluster if it is active (NOT resolved)!
-                if potential_cluster and potential_cluster.status != "Resolved":
-                    cluster = potential_cluster
-        
-        # Scenario B: Fallback active cluster semantic routing (Preventing redundant clusters for the same underlying issue)
-        if not cluster:
-            active_clusters = db.query(SystemicCluster).filter(SystemicCluster.status != "Resolved").all()
-            for ac in active_clusters:
-                # If they share the same specific name, they represent the same core problem bucket
-                if ac.cluster_name == specific_name:
-                    cluster = ac
-                    break
-                    
-        # Scenario C: Create a new cluster if no active cluster matched
-        if not cluster:
-            cluster = SystemicCluster(
-                cluster_name=specific_name,
-                status="Open",
-                llm_summary="Pending analysis..."
-            )
-            db.add(cluster)
-            db.commit()
-            db.refresh(cluster)
-            
-        new_ticket = Ticket(
-            id=ticket_id,
-            sanitized_text=sanitized_text,
-            workflow_category=workflow_category,
-            urgency_metric=0.85,
-            cluster_id=cluster.id,
-            similarity_score=dedup_result.get("similarity_score", 0.0)
-        )
-        db.add(new_ticket)
-        db.commit()
-        
-        # Optionally trigger decision engine to check if cluster size >= 3 to escalate
-        from src.decision_engine import DecisionEngine
-        DecisionEngine().analyze_cluster(cluster.id)
-        
-        return {"status": "success", "ticket_id": ticket_id, "cluster_id": cluster.id}
+        new_ticket = process_and_cluster_ticket(db, ticket_id, payload.text)
+        return {"status": "success", "ticket_id": ticket_id, "cluster_id": new_ticket.cluster_id}
     except Exception as e:
         db.rollback()
         return {"status": "error", "message": str(e)}

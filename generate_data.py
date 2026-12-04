@@ -3,23 +3,21 @@ import random
 from faker import Faker
 from datetime import datetime, timedelta
 
-fake = Faker('en_IN') # Localized to India for realistic names/locations
+fake = Faker('en_IN') # Localized to India for realistic names, locations, and banking entities
 
 # Configuration
-NUM_RECORDS = 5000
+NUM_RECORDS = 50
 CHANNELS = ['Twitter', 'Email', 'SMS', 'App_Portal']
 REGIONS = ['Mumbai', 'Delhi', 'Vadodara', 'Bangalore', 'Chennai']
 
-# Realistic FinTech/Banking complaint templates (including Hinglish)
+# High-density PII templates
 TEMPLATES = [
-    "My account {account_no} was debited Rs. {amount} at the {region} branch ATM but cash was not dispensed! Faulty machine!",
-    "UPI transaction of INR {amount} failed but money deducted. Transaction ID {txn_id}. Please refund ASAP.",
-    "Mera credit card block ho gaya hai without any reason. Phone number: {phone}.",
-    "Getting a server error when trying to pay my loan EMI. The deadline is tomorrow! Account: {account_no}.",
-    "Fraud alert! Someone swiped Rs. {amount} from my debit card ending in {last_four}. Help!",
-    "Bhai, {region} branch me server down hai kya? App is not opening since morning.",
-    "Need to update my KYC. My Aadhaar number is {aadhaar} and PAN is {pan}.",
-    "I was charged a hidden fee of Rs. {amount} for IMPS transfer. Please explain this."
+    "Hi, I am {name}. My bank account {account_no} was debited Rs. {amount} at the {region} branch but cash was not dispensed. Aadhaar: {aadhaar}, PAN: {pan}, Phone: {phone}.",
+    "My name is {name}. UPI transaction failed but Rs. {amount} deducted. Txn ID {txn_id}. Mobile: {phone}, Aadhaar: {aadhaar}.",
+    "This is {name}. Mera credit card {account_no} block ho gaya hai without reason. Registered mobile: {phone}. PAN card: {pan}.",
+    "Getting an error when paying loan EMI for account {account_no}. Contact borrower {name} at {phone}. My Aadhaar number is {aadhaar}.",
+    "Fraud alert! Swiped Rs. {amount} on card ending {last_four}. Cardholder: {name}. Registered phone: {phone}. PAN card: {pan}.",
+    "KYC verification update pending for account {account_no}. Customer: {name}, Phone: {phone}, Aadhaar: {aadhaar}, PAN: {pan}."
 ]
 
 def generate_complaints(num_records):
@@ -30,16 +28,30 @@ def generate_complaints(num_records):
         region = random.choice(REGIONS)
         template = random.choice(TEMPLATES)
         
-        # Generate fake PII for Layer 1 to catch later
+        name = fake.name()
+        
+        aadhaar_spaced = f"{random.randint(1000,9999)} {random.randint(1000,9999)} {random.randint(1000,9999)}"
+        aadhaar_unspaced = f"{random.randint(100000000000, 999999999999)}"
+        aadhaar = random.choice([aadhaar_spaced, aadhaar_unspaced])
+        
+        pan = fake.bothify(text='?????####?').upper()
+        if random.choice([True, False]):
+            pan = pan.lower()
+            
+        phone = fake.phone_number()
+        phone = "".join(filter(str.isdigit, phone))[-10:]
+        
+        # Generate raw text filled with actual Indian PII
         raw_text = template.format(
+            name=name,
             account_no=fake.bban(),
             amount=random.randint(500, 50000),
             region=region,
             txn_id=fake.uuid4()[:12],
-            phone=fake.phone_number(),
+            phone=phone,
             last_four=str(random.randint(1000, 9999)),
-            aadhaar=f"{random.randint(1000,9999)} {random.randint(1000,9999)} {random.randint(1000,9999)}",
-            pan=fake.bothify(text='?????####?').upper()
+            aadhaar=aadhaar,
+            pan=pan
         )
         
         data.append({
@@ -54,7 +66,7 @@ def generate_complaints(num_records):
     return pd.DataFrame(data)
 
 if __name__ == "__main__":
-    print(f"Generating {NUM_RECORDS} synthetic complaints...")
+    print(f"Generating {NUM_RECORDS} difficult synthetic complaints...")
     df = generate_complaints(NUM_RECORDS)
     df.to_csv("data/mock_banking_complaints.csv", index=False)
     print("Success! Data saved to data/mock_banking_complaints.csv")

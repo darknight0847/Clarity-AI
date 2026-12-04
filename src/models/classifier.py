@@ -17,15 +17,21 @@ class IntentClassifier:
             "UPI and Digital Payments", 
             "KYC and Onboarding"
         ]
+        self.cache = {}
 
     def classify(self, text: str) -> dict:
         """Predicts the banking workflow category for the given text."""
+        if text in self.cache:
+            return self.cache[text]
+            
         result = self.classifier(text, self.categories)
         # The pipeline returns categories sorted by confidence
         top_category = result['labels'][0]
         top_score = result['scores'][0]
         
-        return {
+        output = {
             "workflow_category": top_category,
             "confidence": round(top_score, 4)
         }
+        self.cache[text] = output
+        return output

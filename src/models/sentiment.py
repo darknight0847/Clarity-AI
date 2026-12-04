@@ -30,6 +30,7 @@ class SentimentAnalyzer:
             )
 
             logger.info("FinBERT loaded successfully.")
+            self.cache = {}
 
         except Exception as e:
             logger.error(f"Failed to load FinBERT: {e}")
@@ -39,6 +40,8 @@ class SentimentAnalyzer:
         """
         Analyze financial sentiment and assign urgency.
         """
+        if text in self.cache:
+            return self.cache[text]
 
         result = self.analyzer(text)[0]
 
@@ -54,8 +57,10 @@ class SentimentAnalyzer:
 
         urgency = urgency_map.get(label, 0.5)
 
-        return {
+        output = {
             "sentiment": label.capitalize(),
             "confidence": round(confidence, 4),
             "urgency_metric": urgency
         }
+        self.cache[text] = output
+        return output

@@ -38,6 +38,7 @@ class DeduplicationEngine:
             self.index = faiss.IndexFlatIP(self.dimension)
             self.ticket_store = {}
             self.current_id = 0
+        self.vector_cache = {}
 
     def _persist_state(self):
         """Saves the current FAISS index and ticket store to disk after every write."""
@@ -52,9 +53,13 @@ class DeduplicationEngine:
         - Between 'min_floor' and 'threshold': Low confidence relationship (for debugging).
         - Below 'min_floor': Zero relationship. Completely dropped.
         """
-        raw_vector = self.model.encode([text])
-        vector = np.array(raw_vector, dtype=np.float32)
-        faiss.normalize_L2(vector)
+        if text in self.vector_cache:
+            vector = self.vector_cache[text]
+        else:
+            raw_vector = self.model.encode([text])
+            vector = np.array(raw_vector, dtype=np.float32)
+            faiss.normalize_L2(vector)
+            self.vector_cache[text] = vector
         
         is_duplicate = False
         matched_ticket_id = None
