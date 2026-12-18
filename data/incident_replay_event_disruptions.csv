@@ -1,0 +1,12 @@
+event_id,action,delay_seconds
+EV-010,drop,
+EV-013,delay,35
+EV-021,drop,
+EV-034,delay,65
+EV-036,delay,40
+EV-042,drop,
+EV-047,drop,
+EV-049,delay,70
+EV-056,drop,
+EV-057,drop,
+EV-060,delay,85

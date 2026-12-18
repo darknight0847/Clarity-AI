@@ -13,6 +13,8 @@ An event-driven, **4-Layer Architecture** designed for high-throughput fintech a
 
 The frontend dashboard serves as a dark-mode **Security Operations Center (SOC) Command Console** for site reliability engineering (SRE) and bank operations staff.
 
+**Incident replay benchmark:** In 450 degraded trials using synthetic payment complaints, the telemetry-guided FAISS matcher improved average pairwise recall from 31.7% to 50.8% compared with telemetry alone, with 89.6% mean pairwise precision. The full experiment covers 480 replays across 30 seeds and 16 event-delivery settings. [Methodology and results](#incident-replay-lab) · [Per-rate results](benchmarks/incident_replay_sweep_summary.json)
+
 ---
 
 ## 🏢 Executive Summary
@@ -291,6 +293,69 @@ To simulate an enterprise payment gateway outage, the platform includes a concur
    [DONE] STRESS TEST COMPLETE: Ingested 10000 items in 47.12 seconds!
    ```
 4. Observe the Vite dashboard instantly visualising the surge: charts rising, and the KPI cards dynamically reflecting the deduplication rates!
+
+---
+
+## Incident Replay Lab
+
+The replay contains 24 fictional UPI complaints from two overlapping outages, with 12 tickets per outage. An opaque transaction ID joins each complaint to payment events. The complete scenario contains 67 events, including pending states, timeouts, recoveries, and a successful unrelated payment. The default degraded scenario drops six events and delays five by 35–85 seconds. One delayed timeout arrives after the recovery for the same transaction. [Labeled tickets](data/incident_replay.csv) · [Complete payment events](data/incident_replay_events.csv) · [Disruption schedule](data/incident_replay_event_disruptions.csv)
+
+| Outage label | Simulated fault | Customer symptom |
+| --- | --- | --- |
+| `issuer_callback` | The approval callback times out after the issuing bank debits the account. | Money is deducted while the payment appears pending. |
+| `merchant_settlement` | The merchant settlement queue stalls after the payment is approved. | Money is deducted while the merchant is still waiting for payment. |
+
+Run the replay from the repository root with the backend virtual environment active. It uses the existing MiniLM model and scikit-learn.
+
+```powershell
+python incident_replay.py --scenario degraded --output cache/incident_replay_degraded_report.json
+python incident_replay.py --scenario complete --output cache/incident_replay_complete_report.json
+```
+
+Published reports include per-ticket predictions and evidence. [Complete telemetry](benchmarks/incident_replay_complete_report.json) · [Degraded telemetry](benchmarks/incident_replay_degraded_report.json)
+
+All four matchers see the same chronological ticket stream. Decisions are scored at ticket arrival. A late event can inform later arrivals, and earlier decisions stay fixed. The telemetry-based matchers only read events delivered by the time of a decision. When a late event arrives out of order, the most recent event by occurrence time determines the stage state.
+
+- **FAISS** uses the application's MiniLM embeddings and its 0.42 same-category cutoff. The replay stores FAISS state in a temporary directory.
+- **TF-IDF** uses word unigrams and bigrams, cosine similarity, and an untuned 0.42 cutoff. The vocabulary and IDF are refit through the current ticket.
+- **Telemetry** links tickets by failure stage. An issuer timeout with no observed settlement event indicates an issuer failure. Issuer approval plus a settlement timeout indicates a settlement failure. Incomplete evidence leaves the ticket in its own cluster.
+- **Hybrid** uses the telemetry decision when the failure stage is known. Otherwise, a separate FAISS index searches only earlier tickets with a telemetry-confirmed stage. Observed approval or settlement progress limits candidates to the settlement stage. A fallback needs cosine similarity of at least 0.65 and a lead of at least 0.05 over the best eligible anchor from a different stage, when one exists. Settled or contradictory traces and ambiguous matches stay ungrouped. These cutoffs are fixed for the replay.
+
+Outage labels are used for scoring. Pairwise precision is the share of grouped pairs that belong to the same outage. Pairwise recall is the share of same-outage pairs that were grouped together. Each JSON report includes the event delivery schedule, predicted clusters, direct cross-outage links, and the observed events and eligible FAISS candidates behind each hybrid decision.
+
+| Matcher | Predicted clusters | Pairwise precision | Pairwise recall | Pairwise F1 | False merge pairs | Missed same-outage pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| FAISS | 1 | 47.8% | 100.0% | 64.7% | 144 | 0 |
+| TF-IDF | 14 | 15.4% | 1.5% | 2.8% | 11 | 130 |
+| Telemetry, degraded | 12 | 100.0% | 31.8% | 48.3% | 0 | 90 |
+| Hybrid, degraded | 7 | 100.0% | 62.9% | 77.2% | 0 | 49 |
+
+In the degraded run, telemetry establishes a failure stage for 14 of 24 tickets. The hybrid links five more tickets and leaves five ungrouped. This recovers 41 same-outage pairs with zero false merge pairs on this fixture. The text baselines produce the same decisions in both scenarios.
+
+For `R04`, issuer approval is visible and the settlement timeout arrives late. The hybrid uses that approval to search the settlement stage and links the ticket to `R02`. For `R14`, the timeout is missing and the best anchors in both stages have identical complaint text. The hybrid leaves the ticket ungrouped.
+
+With complete telemetry, both telemetry-based matchers form two clusters at 100% pairwise precision and recall. The results describe these 24 synthetic tickets, two distinct failure stages, and one fixed schedule of missing and delayed events.
+
+### Multi-seed delivery sweep
+
+```powershell
+python incident_replay_sweep.py --output cache/incident_replay_sweep_report.json
+```
+
+The sweep uses seeds 0–29 for every combination of 0%, 10%, 25%, and 40% event loss and event delay. Each loss rate applies to the original 67 events. Each delay rate applies to the surviving events, with delays sampled from 35 to 85 seconds. Event counts are rounded to whole events. Each seed reuses its event rankings and per-event delay durations across rate settings. The 0% loss and 0% delay cell is the complete-event control.
+
+The report includes per-seed disruption schedules and scores, per-rate means, sample standard deviations, ranges, and counts of runs with false merges. The overall summary pools the 450 degraded trials and excludes the 30 control trials. Precision is scored as zero when a matcher proposes zero pairs, and the report counts those runs separately. All trials reuse the same 24 ticket texts, outage labels, and matcher settings. The sweep measures sensitivity to event delivery on this fixture.
+
+[Per-rate summary](benchmarks/incident_replay_sweep_summary.json) · [Full per-seed report](benchmarks/incident_replay_sweep_report.json)
+
+| Matcher | Pairwise precision, mean ± SD | Pairwise recall, mean ± SD | False merge pairs, mean ± SD | Runs with false merges |
+| --- | ---: | ---: | ---: | ---: |
+| FAISS | 47.8% ± 0.0% | 100.0% ± 0.0% | 144.0 ± 0.0 | 450/450 |
+| TF-IDF | 15.4% ± 0.0% | 1.5% ± 0.0% | 11.0 ± 0.0 | 450/450 |
+| Telemetry | 99.6% ± 6.7% | 31.7% ± 21.7% | 0.0 ± 0.0 | 0/450 |
+| Hybrid | 89.6% ± 14.0% | 50.8% ± 22.8% | 6.7 ± 8.8 | 219/450 |
+
+The hybrid improved recall over telemetry alone in 442 of 450 paired trials. At 25% loss and 25% delay, hybrid recall was 41.7% ± 12.1% and telemetry recall was 21.0% ± 7.5%. The hybrid produced false merges in 18 of those 30 seeds. At 40% loss and 40% delay, its mean precision fell to 68.2% and its worst seed produced 60 false merge pairs. Telemetry proposed zero pairs in two seeds at that setting and produced zero false merges throughout the sweep.
 
 ---
 

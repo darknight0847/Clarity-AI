@@ -1,0 +1,2320 @@
+{
+  "scenario": "degraded",
+  "tickets": [
+    {
+      "ticket_id": "R01",
+      "transaction_id": "TX-73915",
+      "reported_at": "2026-11-18T09:00:14Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "My UPI payment is pending but the money was taken from my account."
+    },
+    {
+      "ticket_id": "R02",
+      "transaction_id": "TX-28641",
+      "reported_at": "2026-11-18T09:01:09Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "My UPI payment is pending but the money was taken from my account."
+    },
+    {
+      "ticket_id": "R03",
+      "transaction_id": "TX-51836",
+      "reported_at": "2026-11-18T09:01:36Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "I paid by UPI. My bank shows a debit but the payment still says pending."
+    },
+    {
+      "ticket_id": "R04",
+      "transaction_id": "TX-64390",
+      "reported_at": "2026-11-18T09:02:10Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "I paid by UPI. The app shows a debit but the payment still says pending."
+    },
+    {
+      "ticket_id": "R05",
+      "transaction_id": "TX-30274",
+      "reported_at": "2026-11-18T09:02:38Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The shop has not received my UPI payment even though my account was debited."
+    },
+    {
+      "ticket_id": "R06",
+      "transaction_id": "TX-97153",
+      "reported_at": "2026-11-18T09:02:54Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The shop has not received my UPI payment even though my bank account was debited."
+    },
+    {
+      "ticket_id": "R07",
+      "transaction_id": "TX-46312",
+      "reported_at": "2026-11-18T09:03:20Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "After I entered my UPI PIN the bank screen kept spinning. I already got the debit alert."
+    },
+    {
+      "ticket_id": "R08",
+      "transaction_id": "TX-85926",
+      "reported_at": "2026-11-18T09:03:41Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "After I entered my UPI PIN the shop screen kept spinning. I already got the debit alert."
+    },
+    {
+      "ticket_id": "R09",
+      "transaction_id": "TX-14705",
+      "reported_at": "2026-11-18T09:04:05Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The bank app says successful but the shop's QR terminal still says waiting for receipt."
+    },
+    {
+      "ticket_id": "R10",
+      "transaction_id": "TX-52948",
+      "reported_at": "2026-11-18T09:04:28Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The app timed out after I approved the transfer. My banking balance went down anyway."
+    },
+    {
+      "ticket_id": "R11",
+      "transaction_id": "TX-69816",
+      "reported_at": "2026-11-18T09:04:55Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The debit SMS came through. The bank app has been waiting to confirm the transfer for five minutes."
+    },
+    {
+      "ticket_id": "R12",
+      "transaction_id": "TX-24183",
+      "reported_at": "2026-11-18T09:05:11Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The debit SMS came through. The shop has been waiting to confirm the transfer for five minutes."
+    },
+    {
+      "ticket_id": "R13",
+      "transaction_id": "TX-73549",
+      "reported_at": "2026-11-18T09:05:38Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "I have a successful payment receipt on my phone. The merchant dashboard has no record of it."
+    },
+    {
+      "ticket_id": "R14",
+      "transaction_id": "TX-38460",
+      "reported_at": "2026-11-18T09:06:02Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "My UPI payment is pending but the money was taken from my account."
+    },
+    {
+      "ticket_id": "R15",
+      "transaction_id": "TX-58216",
+      "reported_at": "2026-11-18T09:06:22Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "Can I retry my UPI transfer? My bank debited me but has not confirmed whether it went through."
+    },
+    {
+      "ticket_id": "R16",
+      "transaction_id": "TX-42675",
+      "reported_at": "2026-11-18T09:06:43Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "Can I retry my UPI transfer? My bank debited me but the shop has not confirmed whether it went through."
+    },
+    {
+      "ticket_id": "R17",
+      "transaction_id": "TX-83159",
+      "reported_at": "2026-11-18T09:07:08Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "Payment left my bank account. The app showed an approval timeout and never gave me a receipt."
+    },
+    {
+      "ticket_id": "R18",
+      "transaction_id": "TX-21594",
+      "reported_at": "2026-11-18T09:07:26Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "Payment left my bank account. The app gave me a receipt but the merchant terminal never did."
+    },
+    {
+      "ticket_id": "R19",
+      "transaction_id": "TX-76430",
+      "reported_at": "2026-11-18T09:07:50Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "Customer paid by UPI and showed me the receipt. My shop's settlement screen still shows zero."
+    },
+    {
+      "ticket_id": "R20",
+      "transaction_id": "TX-94018",
+      "reported_at": "2026-11-18T09:08:12Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "I see the amount deducted in my bank statement. The confirmation timed out just after approval."
+    },
+    {
+      "ticket_id": "R21",
+      "transaction_id": "TX-36721",
+      "reported_at": "2026-11-18T09:08:50Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "My UPI payment is pending but the money was taken from my account."
+    },
+    {
+      "ticket_id": "R22",
+      "transaction_id": "TX-68315",
+      "reported_at": "2026-11-18T09:09:14Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "UPI transfer stuck again. The issuer debit has posted but I never saw the bank confirmation."
+    },
+    {
+      "ticket_id": "R23",
+      "transaction_id": "TX-15729",
+      "reported_at": "2026-11-18T09:09:42Z",
+      "outage_id": "merchant_settlement",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "UPI transfer stuck again. The debit has posted but the merchant has not seen the credit."
+    },
+    {
+      "ticket_id": "R24",
+      "transaction_id": "TX-45287",
+      "reported_at": "2026-11-18T09:10:13Z",
+      "outage_id": "issuer_callback",
+      "workflow_category": "UPI and Digital Payments",
+      "text": "The bank confirmation never arrived after I tapped approve. The UPI transfer still shows pending."
+    }
+  ],
+  "payment_events": [
+    {
+      "event_id": "EV-001",
+      "transaction_id": "TX-73915",
+      "observed_at": "2026-11-18T09:00:04Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:00:04Z"
+    },
+    {
+      "event_id": "EV-002",
+      "transaction_id": "TX-73915",
+      "observed_at": "2026-11-18T09:00:11Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:00:11Z"
+    },
+    {
+      "event_id": "EV-003",
+      "transaction_id": "TX-73915",
+      "observed_at": "2026-11-18T09:00:16Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:00:16Z"
+    },
+    {
+      "event_id": "EV-004",
+      "transaction_id": "TX-73915",
+      "observed_at": "2026-11-18T09:00:33Z",
+      "stage": "merchant_settlement",
+      "status": "settled",
+      "occurred_at": "2026-11-18T09:00:33Z"
+    },
+    {
+      "event_id": "EV-005",
+      "transaction_id": "TX-28641",
+      "observed_at": "2026-11-18T09:00:50Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:00:50Z"
+    },
+    {
+      "event_id": "EV-006",
+      "transaction_id": "TX-28641",
+      "observed_at": "2026-11-18T09:00:56Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:00:56Z"
+    },
+    {
+      "event_id": "EV-007",
+      "transaction_id": "TX-28641",
+      "observed_at": "2026-11-18T09:01:04Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:01:04Z"
+    },
+    {
+      "event_id": "EV-008",
+      "transaction_id": "TX-28641",
+      "observed_at": "2026-11-18T09:01:14Z",
+      "stage": "merchant_settlement",
+      "status": "settled",
+      "occurred_at": "2026-11-18T09:01:14Z"
+    },
+    {
+      "event_id": "EV-009",
+      "transaction_id": "TX-51836",
+      "observed_at": "2026-11-18T09:01:24Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:01:24Z"
+    },
+    {
+      "event_id": "EV-011",
+      "transaction_id": "TX-64390",
+      "observed_at": "2026-11-18T09:01:49Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:01:49Z"
+    },
+    {
+      "event_id": "EV-012",
+      "transaction_id": "TX-64390",
+      "observed_at": "2026-11-18T09:01:55Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:01:55Z"
+    },
+    {
+      "event_id": "EV-014",
+      "transaction_id": "TX-30274",
+      "observed_at": "2026-11-18T09:02:20Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:02:20Z"
+    },
+    {
+      "event_id": "EV-015",
+      "transaction_id": "TX-30274",
+      "observed_at": "2026-11-18T09:02:26Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:02:26Z"
+    },
+    {
+      "event_id": "EV-016",
+      "transaction_id": "TX-30274",
+      "observed_at": "2026-11-18T09:02:34Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:02:34Z"
+    },
+    {
+      "event_id": "EV-013",
+      "transaction_id": "TX-64390",
+      "observed_at": "2026-11-18T09:02:38Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:02:03Z"
+    },
+    {
+      "event_id": "EV-017",
+      "transaction_id": "TX-97153",
+      "observed_at": "2026-11-18T09:02:43Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:02:43Z"
+    },
+    {
+      "event_id": "EV-018",
+      "transaction_id": "TX-97153",
+      "observed_at": "2026-11-18T09:02:50Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:02:50Z"
+    },
+    {
+      "event_id": "EV-019",
+      "transaction_id": "TX-46312",
+      "observed_at": "2026-11-18T09:03:08Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:03:08Z"
+    },
+    {
+      "event_id": "EV-020",
+      "transaction_id": "TX-46312",
+      "observed_at": "2026-11-18T09:03:15Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:03:15Z"
+    },
+    {
+      "event_id": "EV-022",
+      "transaction_id": "TX-19027",
+      "observed_at": "2026-11-18T09:03:22Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:03:22Z"
+    },
+    {
+      "event_id": "EV-023",
+      "transaction_id": "TX-19027",
+      "observed_at": "2026-11-18T09:03:24Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:03:24Z"
+    },
+    {
+      "event_id": "EV-024",
+      "transaction_id": "TX-85926",
+      "observed_at": "2026-11-18T09:03:26Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:03:26Z"
+    },
+    {
+      "event_id": "EV-025",
+      "transaction_id": "TX-19027",
+      "observed_at": "2026-11-18T09:03:27Z",
+      "stage": "merchant_settlement",
+      "status": "settled",
+      "occurred_at": "2026-11-18T09:03:27Z"
+    },
+    {
+      "event_id": "EV-026",
+      "transaction_id": "TX-85926",
+      "observed_at": "2026-11-18T09:03:34Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:03:34Z"
+    },
+    {
+      "event_id": "EV-027",
+      "transaction_id": "TX-14705",
+      "observed_at": "2026-11-18T09:03:47Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:03:47Z"
+    },
+    {
+      "event_id": "EV-028",
+      "transaction_id": "TX-14705",
+      "observed_at": "2026-11-18T09:03:53Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:03:53Z"
+    },
+    {
+      "event_id": "EV-029",
+      "transaction_id": "TX-14705",
+      "observed_at": "2026-11-18T09:04:01Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:04:01Z"
+    },
+    {
+      "event_id": "EV-030",
+      "transaction_id": "TX-52948",
+      "observed_at": "2026-11-18T09:04:17Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:04:17Z"
+    },
+    {
+      "event_id": "EV-031",
+      "transaction_id": "TX-52948",
+      "observed_at": "2026-11-18T09:04:24Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:04:24Z"
+    },
+    {
+      "event_id": "EV-032",
+      "transaction_id": "TX-69816",
+      "observed_at": "2026-11-18T09:04:43Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:04:43Z"
+    },
+    {
+      "event_id": "EV-033",
+      "transaction_id": "TX-24183",
+      "observed_at": "2026-11-18T09:04:50Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:04:50Z"
+    },
+    {
+      "event_id": "EV-035",
+      "transaction_id": "TX-24183",
+      "observed_at": "2026-11-18T09:04:56Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:04:56Z"
+    },
+    {
+      "event_id": "EV-037",
+      "transaction_id": "TX-73549",
+      "observed_at": "2026-11-18T09:05:20Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:05:20Z"
+    },
+    {
+      "event_id": "EV-038",
+      "transaction_id": "TX-73549",
+      "observed_at": "2026-11-18T09:05:26Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:05:26Z"
+    },
+    {
+      "event_id": "EV-039",
+      "transaction_id": "TX-24183",
+      "observed_at": "2026-11-18T09:05:28Z",
+      "stage": "merchant_settlement",
+      "status": "settled",
+      "occurred_at": "2026-11-18T09:05:28Z"
+    },
+    {
+      "event_id": "EV-040",
+      "transaction_id": "TX-73549",
+      "observed_at": "2026-11-18T09:05:34Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:05:34Z"
+    },
+    {
+      "event_id": "EV-036",
+      "transaction_id": "TX-24183",
+      "observed_at": "2026-11-18T09:05:44Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:05:04Z"
+    },
+    {
+      "event_id": "EV-041",
+      "transaction_id": "TX-38460",
+      "observed_at": "2026-11-18T09:05:51Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:05:51Z"
+    },
+    {
+      "event_id": "EV-034",
+      "transaction_id": "TX-69816",
+      "observed_at": "2026-11-18T09:05:55Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:04:50Z"
+    },
+    {
+      "event_id": "EV-043",
+      "transaction_id": "TX-58216",
+      "observed_at": "2026-11-18T09:06:10Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:06:10Z"
+    },
+    {
+      "event_id": "EV-044",
+      "transaction_id": "TX-58216",
+      "observed_at": "2026-11-18T09:06:17Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:06:17Z"
+    },
+    {
+      "event_id": "EV-045",
+      "transaction_id": "TX-42675",
+      "observed_at": "2026-11-18T09:06:22Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:06:22Z"
+    },
+    {
+      "event_id": "EV-046",
+      "transaction_id": "TX-42675",
+      "observed_at": "2026-11-18T09:06:28Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:06:28Z"
+    },
+    {
+      "event_id": "EV-048",
+      "transaction_id": "TX-83159",
+      "observed_at": "2026-11-18T09:06:58Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:06:58Z"
+    },
+    {
+      "event_id": "EV-050",
+      "transaction_id": "TX-21594",
+      "observed_at": "2026-11-18T09:07:07Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:07:07Z"
+    },
+    {
+      "event_id": "EV-051",
+      "transaction_id": "TX-21594",
+      "observed_at": "2026-11-18T09:07:13Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:07:13Z"
+    },
+    {
+      "event_id": "EV-052",
+      "transaction_id": "TX-21594",
+      "observed_at": "2026-11-18T09:07:21Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:07:21Z"
+    },
+    {
+      "event_id": "EV-053",
+      "transaction_id": "TX-76430",
+      "observed_at": "2026-11-18T09:07:30Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:07:30Z"
+    },
+    {
+      "event_id": "EV-054",
+      "transaction_id": "TX-76430",
+      "observed_at": "2026-11-18T09:07:36Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:07:36Z"
+    },
+    {
+      "event_id": "EV-055",
+      "transaction_id": "TX-76430",
+      "observed_at": "2026-11-18T09:07:44Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:07:44Z"
+    },
+    {
+      "event_id": "EV-049",
+      "transaction_id": "TX-83159",
+      "observed_at": "2026-11-18T09:08:15Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:07:05Z"
+    },
+    {
+      "event_id": "EV-058",
+      "transaction_id": "TX-36721",
+      "observed_at": "2026-11-18T09:08:32Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:08:32Z"
+    },
+    {
+      "event_id": "EV-059",
+      "transaction_id": "TX-36721",
+      "observed_at": "2026-11-18T09:08:38Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:08:38Z"
+    },
+    {
+      "event_id": "EV-061",
+      "transaction_id": "TX-68315",
+      "observed_at": "2026-11-18T09:09:03Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:09:03Z"
+    },
+    {
+      "event_id": "EV-062",
+      "transaction_id": "TX-68315",
+      "observed_at": "2026-11-18T09:09:10Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:09:10Z"
+    },
+    {
+      "event_id": "EV-063",
+      "transaction_id": "TX-15729",
+      "observed_at": "2026-11-18T09:09:22Z",
+      "stage": "issuer_approval",
+      "status": "approved",
+      "occurred_at": "2026-11-18T09:09:22Z"
+    },
+    {
+      "event_id": "EV-064",
+      "transaction_id": "TX-15729",
+      "observed_at": "2026-11-18T09:09:28Z",
+      "stage": "merchant_settlement",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:09:28Z"
+    },
+    {
+      "event_id": "EV-065",
+      "transaction_id": "TX-15729",
+      "observed_at": "2026-11-18T09:09:36Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:09:36Z"
+    },
+    {
+      "event_id": "EV-066",
+      "transaction_id": "TX-45287",
+      "observed_at": "2026-11-18T09:10:00Z",
+      "stage": "issuer_approval",
+      "status": "pending",
+      "occurred_at": "2026-11-18T09:10:00Z"
+    },
+    {
+      "event_id": "EV-067",
+      "transaction_id": "TX-45287",
+      "observed_at": "2026-11-18T09:10:07Z",
+      "stage": "issuer_approval",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:10:07Z"
+    },
+    {
+      "event_id": "EV-060",
+      "transaction_id": "TX-36721",
+      "observed_at": "2026-11-18T09:10:11Z",
+      "stage": "merchant_settlement",
+      "status": "timed_out",
+      "occurred_at": "2026-11-18T09:08:46Z"
+    }
+  ],
+  "event_disruptions": [
+    {
+      "event_id": "EV-010",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-013",
+      "action": "delay",
+      "delay_seconds": 35
+    },
+    {
+      "event_id": "EV-021",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-034",
+      "action": "delay",
+      "delay_seconds": 65
+    },
+    {
+      "event_id": "EV-036",
+      "action": "delay",
+      "delay_seconds": 40
+    },
+    {
+      "event_id": "EV-042",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-047",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-049",
+      "action": "delay",
+      "delay_seconds": 70
+    },
+    {
+      "event_id": "EV-056",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-057",
+      "action": "drop",
+      "delay_seconds": null
+    },
+    {
+      "event_id": "EV-060",
+      "action": "delay",
+      "delay_seconds": 85
+    }
+  ],
+  "tfidf_threshold": 0.42,
+  "hybrid_min_similarity": 0.65,
+  "hybrid_stage_margin": 0.05,
+  "matchers": {
+    "FAISS": {
+      "clusters": 1,
+      "pairwise_precision": 0.4782608695652174,
+      "pairwise_recall": 1.0,
+      "pairwise_f1": 0.6470588235294118,
+      "correct_pairs": 132,
+      "false_merge_pairs": 144,
+      "missed_same_outage_pairs": 0,
+      "cross_outage_links": [
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.9012
+        },
+        {
+          "ticket_id": "R05",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.7598
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R05",
+          "similarity": 0.9856
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R07",
+          "similarity": 0.8895
+        },
+        {
+          "ticket_id": "R09",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R06",
+          "similarity": 0.5588
+        },
+        {
+          "ticket_id": "R10",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R04",
+          "similarity": 0.6194
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R11",
+          "similarity": 0.9192
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R15",
+          "similarity": 0.9504
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R17",
+          "similarity": 0.8683
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R22",
+          "similarity": 0.887
+        }
+      ],
+      "decisions": [
+        {
+          "ticket_id": "R01",
+          "cluster_id": "R01",
+          "matched_ticket_id": null,
+          "similarity": 0.0
+        },
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R03",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 0.8793
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.9012
+        },
+        {
+          "ticket_id": "R05",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.7598
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R05",
+          "similarity": 0.9856
+        },
+        {
+          "ticket_id": "R07",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.6173
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R07",
+          "similarity": 0.8895
+        },
+        {
+          "ticket_id": "R09",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R06",
+          "similarity": 0.5588
+        },
+        {
+          "ticket_id": "R10",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R04",
+          "similarity": 0.6194
+        },
+        {
+          "ticket_id": "R11",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R10",
+          "similarity": 0.6299
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R11",
+          "similarity": 0.9192
+        },
+        {
+          "ticket_id": "R13",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R09",
+          "similarity": 0.5556
+        },
+        {
+          "ticket_id": "R14",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R15",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R03",
+          "similarity": 0.6697
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R15",
+          "similarity": 0.9504
+        },
+        {
+          "ticket_id": "R17",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R10",
+          "similarity": 0.7502
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R17",
+          "similarity": 0.8683
+        },
+        {
+          "ticket_id": "R19",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R05",
+          "similarity": 0.7143
+        },
+        {
+          "ticket_id": "R20",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R17",
+          "similarity": 0.6775
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R22",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R15",
+          "similarity": 0.7534
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R22",
+          "similarity": 0.887
+        },
+        {
+          "ticket_id": "R24",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R22",
+          "similarity": 0.7096
+        }
+      ]
+    },
+    "TF-IDF": {
+      "clusters": 14,
+      "pairwise_precision": 0.15384615384615385,
+      "pairwise_recall": 0.015151515151515152,
+      "pairwise_f1": 0.027586206896551724,
+      "correct_pairs": 2,
+      "false_merge_pairs": 11,
+      "missed_same_outage_pairs": 130,
+      "cross_outage_links": [
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 0.9999999999999991
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R03",
+          "matched_ticket_id": "R03",
+          "similarity": 0.7097434249694387
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R05",
+          "matched_ticket_id": "R05",
+          "similarity": 0.9127201098711191
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R07",
+          "matched_ticket_id": "R07",
+          "similarity": 0.8730213927864432
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R11",
+          "matched_ticket_id": "R11",
+          "similarity": 0.8969005259250096
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R15",
+          "matched_ticket_id": "R15",
+          "similarity": 0.9344660796948484
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R17",
+          "matched_ticket_id": "R17",
+          "similarity": 0.4949495217110994
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R22",
+          "matched_ticket_id": "R22",
+          "similarity": 0.4995812841620844
+        }
+      ],
+      "decisions": [
+        {
+          "ticket_id": "R01",
+          "cluster_id": "R01",
+          "matched_ticket_id": null,
+          "similarity": 0.0
+        },
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 0.9999999999999991
+        },
+        {
+          "ticket_id": "R03",
+          "cluster_id": "R03",
+          "matched_ticket_id": null,
+          "similarity": 0.1691109060815854
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R03",
+          "matched_ticket_id": "R03",
+          "similarity": 0.7097434249694387
+        },
+        {
+          "ticket_id": "R05",
+          "cluster_id": "R05",
+          "matched_ticket_id": null,
+          "similarity": 0.25305562267697795
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R05",
+          "matched_ticket_id": "R05",
+          "similarity": 0.9127201098711191
+        },
+        {
+          "ticket_id": "R07",
+          "cluster_id": "R07",
+          "matched_ticket_id": null,
+          "similarity": 0.0932279518674904
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R07",
+          "matched_ticket_id": "R07",
+          "similarity": 0.8730213927864432
+        },
+        {
+          "ticket_id": "R09",
+          "cluster_id": "R09",
+          "matched_ticket_id": null,
+          "similarity": 0.22127917848353526
+        },
+        {
+          "ticket_id": "R10",
+          "cluster_id": "R10",
+          "matched_ticket_id": null,
+          "similarity": 0.09766432218647414
+        },
+        {
+          "ticket_id": "R11",
+          "cluster_id": "R11",
+          "matched_ticket_id": null,
+          "similarity": 0.17252036656821695
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R11",
+          "matched_ticket_id": "R11",
+          "similarity": 0.8969005259250096
+        },
+        {
+          "ticket_id": "R13",
+          "cluster_id": "R13",
+          "matched_ticket_id": null,
+          "similarity": 0.07356871585731675
+        },
+        {
+          "ticket_id": "R14",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R15",
+          "cluster_id": "R15",
+          "matched_ticket_id": null,
+          "similarity": 0.21459196650658152
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R15",
+          "matched_ticket_id": "R15",
+          "similarity": 0.9344660796948484
+        },
+        {
+          "ticket_id": "R17",
+          "cluster_id": "R17",
+          "matched_ticket_id": null,
+          "similarity": 0.1311139004890313
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R17",
+          "matched_ticket_id": "R17",
+          "similarity": 0.4949495217110994
+        },
+        {
+          "ticket_id": "R19",
+          "cluster_id": "R19",
+          "matched_ticket_id": null,
+          "similarity": 0.2292068352329045
+        },
+        {
+          "ticket_id": "R20",
+          "cluster_id": "R20",
+          "matched_ticket_id": null,
+          "similarity": 0.1522558252537872
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": 1.0
+        },
+        {
+          "ticket_id": "R22",
+          "cluster_id": "R22",
+          "matched_ticket_id": null,
+          "similarity": 0.10832138973767592
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R22",
+          "matched_ticket_id": "R22",
+          "similarity": 0.4995812841620844
+        },
+        {
+          "ticket_id": "R24",
+          "cluster_id": "R24",
+          "matched_ticket_id": null,
+          "similarity": 0.21210735417442256
+        }
+      ]
+    },
+    "Telemetry": {
+      "clusters": 12,
+      "pairwise_precision": 1.0,
+      "pairwise_recall": 0.3181818181818182,
+      "pairwise_f1": 0.4827586206896552,
+      "correct_pairs": 42,
+      "false_merge_pairs": 0,
+      "missed_same_outage_pairs": 90,
+      "cross_outage_links": [],
+      "decisions": [
+        {
+          "ticket_id": "R01",
+          "cluster_id": "R01",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-002",
+              "transaction_id": "TX-73915",
+              "observed_at": "2026-11-18T09:00:11Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:00:11Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R02",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-005",
+              "transaction_id": "TX-28641",
+              "observed_at": "2026-11-18T09:00:50Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:00:50Z"
+            },
+            {
+              "event_id": "EV-007",
+              "transaction_id": "TX-28641",
+              "observed_at": "2026-11-18T09:01:04Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:01:04Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R03",
+          "cluster_id": "R03",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-009",
+              "transaction_id": "TX-51836",
+              "observed_at": "2026-11-18T09:01:24Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:01:24Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R04",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-011",
+              "transaction_id": "TX-64390",
+              "observed_at": "2026-11-18T09:01:49Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:01:49Z"
+            },
+            {
+              "event_id": "EV-012",
+              "transaction_id": "TX-64390",
+              "observed_at": "2026-11-18T09:01:55Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:01:55Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R05",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-014",
+              "transaction_id": "TX-30274",
+              "observed_at": "2026-11-18T09:02:20Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:02:20Z"
+            },
+            {
+              "event_id": "EV-016",
+              "transaction_id": "TX-30274",
+              "observed_at": "2026-11-18T09:02:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:02:34Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-018",
+              "transaction_id": "TX-97153",
+              "observed_at": "2026-11-18T09:02:50Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:02:50Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R07",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-020",
+              "transaction_id": "TX-46312",
+              "observed_at": "2026-11-18T09:03:15Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:03:15Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R08",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-026",
+              "transaction_id": "TX-85926",
+              "observed_at": "2026-11-18T09:03:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:03:34Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R09",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-027",
+              "transaction_id": "TX-14705",
+              "observed_at": "2026-11-18T09:03:47Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:03:47Z"
+            },
+            {
+              "event_id": "EV-029",
+              "transaction_id": "TX-14705",
+              "observed_at": "2026-11-18T09:04:01Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:04:01Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R10",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-031",
+              "transaction_id": "TX-52948",
+              "observed_at": "2026-11-18T09:04:24Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:04:24Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R11",
+          "cluster_id": "R11",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-032",
+              "transaction_id": "TX-69816",
+              "observed_at": "2026-11-18T09:04:43Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:04:43Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R12",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-033",
+              "transaction_id": "TX-24183",
+              "observed_at": "2026-11-18T09:04:50Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:04:50Z"
+            },
+            {
+              "event_id": "EV-035",
+              "transaction_id": "TX-24183",
+              "observed_at": "2026-11-18T09:04:56Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:04:56Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R13",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-037",
+              "transaction_id": "TX-73549",
+              "observed_at": "2026-11-18T09:05:20Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:05:20Z"
+            },
+            {
+              "event_id": "EV-040",
+              "transaction_id": "TX-73549",
+              "observed_at": "2026-11-18T09:05:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:05:34Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R14",
+          "cluster_id": "R14",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-041",
+              "transaction_id": "TX-38460",
+              "observed_at": "2026-11-18T09:05:51Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:05:51Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R15",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-044",
+              "transaction_id": "TX-58216",
+              "observed_at": "2026-11-18T09:06:17Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:06:17Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R16",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-045",
+              "transaction_id": "TX-42675",
+              "observed_at": "2026-11-18T09:06:22Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:06:22Z"
+            },
+            {
+              "event_id": "EV-046",
+              "transaction_id": "TX-42675",
+              "observed_at": "2026-11-18T09:06:28Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:06:28Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R17",
+          "cluster_id": "R17",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-048",
+              "transaction_id": "TX-83159",
+              "observed_at": "2026-11-18T09:06:58Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:06:58Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-050",
+              "transaction_id": "TX-21594",
+              "observed_at": "2026-11-18T09:07:07Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:07:07Z"
+            },
+            {
+              "event_id": "EV-052",
+              "transaction_id": "TX-21594",
+              "observed_at": "2026-11-18T09:07:21Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:07:21Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R19",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-053",
+              "transaction_id": "TX-76430",
+              "observed_at": "2026-11-18T09:07:30Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:07:30Z"
+            },
+            {
+              "event_id": "EV-055",
+              "transaction_id": "TX-76430",
+              "observed_at": "2026-11-18T09:07:44Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:07:44Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R20",
+          "cluster_id": "R20",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": []
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R21",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-058",
+              "transaction_id": "TX-36721",
+              "observed_at": "2026-11-18T09:08:32Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:08:32Z"
+            },
+            {
+              "event_id": "EV-059",
+              "transaction_id": "TX-36721",
+              "observed_at": "2026-11-18T09:08:38Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:08:38Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R22",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-062",
+              "transaction_id": "TX-68315",
+              "observed_at": "2026-11-18T09:09:10Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:09:10Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-063",
+              "transaction_id": "TX-15729",
+              "observed_at": "2026-11-18T09:09:22Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:09:22Z"
+            },
+            {
+              "event_id": "EV-065",
+              "transaction_id": "TX-15729",
+              "observed_at": "2026-11-18T09:09:36Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:09:36Z"
+            }
+          ]
+        },
+        {
+          "ticket_id": "R24",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-067",
+              "transaction_id": "TX-45287",
+              "observed_at": "2026-11-18T09:10:07Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:10:07Z"
+            }
+          ]
+        }
+      ]
+    },
+    "Hybrid": {
+      "clusters": 7,
+      "pairwise_precision": 1.0,
+      "pairwise_recall": 0.6287878787878788,
+      "pairwise_f1": 0.7720930232558139,
+      "correct_pairs": 83,
+      "false_merge_pairs": 0,
+      "missed_same_outage_pairs": 49,
+      "cross_outage_links": [],
+      "decisions": [
+        {
+          "ticket_id": "R01",
+          "cluster_id": "R01",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-002",
+              "transaction_id": "TX-73915",
+              "observed_at": "2026-11-18T09:00:11Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:00:11Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R02",
+          "cluster_id": "R02",
+          "matched_ticket_id": null,
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-005",
+              "transaction_id": "TX-28641",
+              "observed_at": "2026-11-18T09:00:50Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:00:50Z"
+            },
+            {
+              "event_id": "EV-007",
+              "transaction_id": "TX-28641",
+              "observed_at": "2026-11-18T09:01:04Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:01:04Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R03",
+          "cluster_id": "R03",
+          "matched_ticket_id": null,
+          "similarity": 0.8793060779571533,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-009",
+              "transaction_id": "TX-51836",
+              "observed_at": "2026-11-18T09:01:24Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:01:24Z"
+            }
+          ],
+          "reason": "ambiguous_stage",
+          "candidates": [
+            {
+              "ticket_id": "R02",
+              "stage": "merchant_settlement",
+              "similarity": 0.8793060779571533
+            },
+            {
+              "ticket_id": "R01",
+              "stage": "issuer_approval",
+              "similarity": 0.8793060779571533
+            }
+          ]
+        },
+        {
+          "ticket_id": "R04",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": 0.7855261564254761,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-011",
+              "transaction_id": "TX-64390",
+              "observed_at": "2026-11-18T09:01:49Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:01:49Z"
+            },
+            {
+              "event_id": "EV-012",
+              "transaction_id": "TX-64390",
+              "observed_at": "2026-11-18T09:01:55Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:01:55Z"
+            }
+          ],
+          "reason": "faiss_fallback",
+          "candidates": [
+            {
+              "ticket_id": "R02",
+              "stage": "merchant_settlement",
+              "similarity": 0.7855261564254761
+            }
+          ]
+        },
+        {
+          "ticket_id": "R05",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-014",
+              "transaction_id": "TX-30274",
+              "observed_at": "2026-11-18T09:02:20Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:02:20Z"
+            },
+            {
+              "event_id": "EV-016",
+              "transaction_id": "TX-30274",
+              "observed_at": "2026-11-18T09:02:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:02:34Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R06",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-018",
+              "transaction_id": "TX-97153",
+              "observed_at": "2026-11-18T09:02:50Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:02:50Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R07",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-020",
+              "transaction_id": "TX-46312",
+              "observed_at": "2026-11-18T09:03:15Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:03:15Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R08",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R05",
+          "similarity": 0.6740557551383972,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-026",
+              "transaction_id": "TX-85926",
+              "observed_at": "2026-11-18T09:03:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:03:34Z"
+            }
+          ],
+          "reason": "faiss_fallback",
+          "candidates": [
+            {
+              "ticket_id": "R05",
+              "stage": "merchant_settlement",
+              "similarity": 0.6740557551383972
+            }
+          ]
+        },
+        {
+          "ticket_id": "R09",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-027",
+              "transaction_id": "TX-14705",
+              "observed_at": "2026-11-18T09:03:47Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:03:47Z"
+            },
+            {
+              "event_id": "EV-029",
+              "transaction_id": "TX-14705",
+              "observed_at": "2026-11-18T09:04:01Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:04:01Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R10",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-031",
+              "transaction_id": "TX-52948",
+              "observed_at": "2026-11-18T09:04:24Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:04:24Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R11",
+          "cluster_id": "R11",
+          "matched_ticket_id": null,
+          "similarity": 0.6299177408218384,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-032",
+              "transaction_id": "TX-69816",
+              "observed_at": "2026-11-18T09:04:43Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:04:43Z"
+            }
+          ],
+          "reason": "below_similarity_cutoff",
+          "candidates": [
+            {
+              "ticket_id": "R10",
+              "stage": "issuer_approval",
+              "similarity": 0.6299177408218384
+            },
+            {
+              "ticket_id": "R09",
+              "stage": "merchant_settlement",
+              "similarity": 0.5946550369262695
+            }
+          ]
+        },
+        {
+          "ticket_id": "R12",
+          "cluster_id": "R12",
+          "matched_ticket_id": null,
+          "similarity": 0.5720750093460083,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-033",
+              "transaction_id": "TX-24183",
+              "observed_at": "2026-11-18T09:04:50Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:04:50Z"
+            },
+            {
+              "event_id": "EV-035",
+              "transaction_id": "TX-24183",
+              "observed_at": "2026-11-18T09:04:56Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:04:56Z"
+            }
+          ],
+          "reason": "below_similarity_cutoff",
+          "candidates": [
+            {
+              "ticket_id": "R09",
+              "stage": "merchant_settlement",
+              "similarity": 0.5720750093460083
+            }
+          ]
+        },
+        {
+          "ticket_id": "R13",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-037",
+              "transaction_id": "TX-73549",
+              "observed_at": "2026-11-18T09:05:20Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:05:20Z"
+            },
+            {
+              "event_id": "EV-040",
+              "transaction_id": "TX-73549",
+              "observed_at": "2026-11-18T09:05:34Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:05:34Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R14",
+          "cluster_id": "R14",
+          "matched_ticket_id": null,
+          "similarity": 1.0,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-041",
+              "transaction_id": "TX-38460",
+              "observed_at": "2026-11-18T09:05:51Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:05:51Z"
+            }
+          ],
+          "reason": "ambiguous_stage",
+          "candidates": [
+            {
+              "ticket_id": "R02",
+              "stage": "merchant_settlement",
+              "similarity": 1.0
+            },
+            {
+              "ticket_id": "R01",
+              "stage": "issuer_approval",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "ticket_id": "R15",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-044",
+              "transaction_id": "TX-58216",
+              "observed_at": "2026-11-18T09:06:17Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:06:17Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R16",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R05",
+          "similarity": 0.7510000467300415,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-045",
+              "transaction_id": "TX-42675",
+              "observed_at": "2026-11-18T09:06:22Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:06:22Z"
+            },
+            {
+              "event_id": "EV-046",
+              "transaction_id": "TX-42675",
+              "observed_at": "2026-11-18T09:06:28Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:06:28Z"
+            }
+          ],
+          "reason": "faiss_fallback",
+          "candidates": [
+            {
+              "ticket_id": "R05",
+              "stage": "merchant_settlement",
+              "similarity": 0.7510000467300415
+            }
+          ]
+        },
+        {
+          "ticket_id": "R17",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R10",
+          "similarity": 0.7502365112304688,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-048",
+              "transaction_id": "TX-83159",
+              "observed_at": "2026-11-18T09:06:58Z",
+              "stage": "issuer_approval",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:06:58Z"
+            }
+          ],
+          "reason": "faiss_fallback",
+          "candidates": [
+            {
+              "ticket_id": "R10",
+              "stage": "issuer_approval",
+              "similarity": 0.7502365112304688
+            },
+            {
+              "ticket_id": "R09",
+              "stage": "merchant_settlement",
+              "similarity": 0.6388883590698242
+            }
+          ]
+        },
+        {
+          "ticket_id": "R18",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-050",
+              "transaction_id": "TX-21594",
+              "observed_at": "2026-11-18T09:07:07Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:07:07Z"
+            },
+            {
+              "event_id": "EV-052",
+              "transaction_id": "TX-21594",
+              "observed_at": "2026-11-18T09:07:21Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:07:21Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R19",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-053",
+              "transaction_id": "TX-76430",
+              "observed_at": "2026-11-18T09:07:30Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:07:30Z"
+            },
+            {
+              "event_id": "EV-055",
+              "transaction_id": "TX-76430",
+              "observed_at": "2026-11-18T09:07:44Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:07:44Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R20",
+          "cluster_id": "R20",
+          "matched_ticket_id": null,
+          "similarity": 0.619125485420227,
+          "failed_stage": null,
+          "observed_events": [],
+          "reason": "below_similarity_cutoff",
+          "candidates": [
+            {
+              "ticket_id": "R10",
+              "stage": "issuer_approval",
+              "similarity": 0.619125485420227
+            },
+            {
+              "ticket_id": "R05",
+              "stage": "merchant_settlement",
+              "similarity": 0.552402675151825
+            }
+          ]
+        },
+        {
+          "ticket_id": "R21",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": 1.0,
+          "failed_stage": null,
+          "observed_events": [
+            {
+              "event_id": "EV-058",
+              "transaction_id": "TX-36721",
+              "observed_at": "2026-11-18T09:08:32Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:08:32Z"
+            },
+            {
+              "event_id": "EV-059",
+              "transaction_id": "TX-36721",
+              "observed_at": "2026-11-18T09:08:38Z",
+              "stage": "merchant_settlement",
+              "status": "pending",
+              "occurred_at": "2026-11-18T09:08:38Z"
+            }
+          ],
+          "reason": "faiss_fallback",
+          "candidates": [
+            {
+              "ticket_id": "R02",
+              "stage": "merchant_settlement",
+              "similarity": 1.0
+            }
+          ]
+        },
+        {
+          "ticket_id": "R22",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-062",
+              "transaction_id": "TX-68315",
+              "observed_at": "2026-11-18T09:09:10Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:09:10Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R23",
+          "cluster_id": "R02",
+          "matched_ticket_id": "R02",
+          "similarity": null,
+          "failed_stage": "merchant_settlement",
+          "observed_events": [
+            {
+              "event_id": "EV-063",
+              "transaction_id": "TX-15729",
+              "observed_at": "2026-11-18T09:09:22Z",
+              "stage": "issuer_approval",
+              "status": "approved",
+              "occurred_at": "2026-11-18T09:09:22Z"
+            },
+            {
+              "event_id": "EV-065",
+              "transaction_id": "TX-15729",
+              "observed_at": "2026-11-18T09:09:36Z",
+              "stage": "merchant_settlement",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:09:36Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        },
+        {
+          "ticket_id": "R24",
+          "cluster_id": "R01",
+          "matched_ticket_id": "R01",
+          "similarity": null,
+          "failed_stage": "issuer_approval",
+          "observed_events": [
+            {
+              "event_id": "EV-067",
+              "transaction_id": "TX-45287",
+              "observed_at": "2026-11-18T09:10:07Z",
+              "stage": "issuer_approval",
+              "status": "timed_out",
+              "occurred_at": "2026-11-18T09:10:07Z"
+            }
+          ],
+          "reason": "telemetry",
+          "candidates": []
+        }
+      ]
+    }
+  }
+}

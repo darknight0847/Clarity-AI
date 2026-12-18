@@ -1,32 +1,31 @@
-from sentence_transformers import SentenceTransformer
+import json
+import logging
+from pathlib import Path
+
 import faiss
 import numpy as np
-import logging
-import json
-import os
+from sentence_transformers import SentenceTransformer
 
 logger = logging.getLogger(__name__)
 
-# Paths for persisted FAISS state — stored in the project root's cache/ dir
-FAISS_INDEX_PATH = "cache/faiss_index.bin"
-TICKET_STORE_PATH = "cache/ticket_store.json"
-
 
 class DeduplicationEngine:
-    def __init__(self):
+    def __init__(self, *, state_dir: str | Path = "cache"):
         logger.info("Loading Sentence-BERT for Vector Generation...")
         self.model = SentenceTransformer('all-MiniLM-L6-v2')
         self.dimension = 384
 
-        # Ensure the cache directory exists
-        os.makedirs("cache", exist_ok=True)
+        state_dir = Path(state_dir)
+        state_dir.mkdir(parents=True, exist_ok=True)
+        self.index_path = state_dir / "faiss_index.bin"
+        self.ticket_store_path = state_dir / "ticket_store.json"
 
         # --- PERSISTENCE: Load from disk if a saved state exists ---
-        if os.path.exists(FAISS_INDEX_PATH) and os.path.exists(TICKET_STORE_PATH):
+        if self.index_path.exists() and self.ticket_store_path.exists():
             logger.info("Persistent FAISS state found. Loading from disk...")
-            self.index = faiss.read_index(FAISS_INDEX_PATH)
+            self.index = faiss.read_index(str(self.index_path))
 
-            with open(TICKET_STORE_PATH, "r") as f:
+            with self.ticket_store_path.open(encoding="utf-8") as f:
                 # JSON keys are always strings, so we convert back to int for the dict
                 raw_store = json.load(f)
                 self.ticket_store = {int(k): v for k, v in raw_store.items()}
@@ -42,9 +41,18 @@ class DeduplicationEngine:
 
     def _persist_state(self):
         """Saves the current FAISS index and ticket store to disk after every write."""
-        faiss.write_index(self.index, FAISS_INDEX_PATH)
-        with open(TICKET_STORE_PATH, "w") as f:
+        faiss.write_index(self.index, str(self.index_path))
+        with self.ticket_store_path.open("w", encoding="utf-8") as f:
             json.dump(self.ticket_store, f)
+
+    def embed(self, text: str) -> np.ndarray:
+        """Return a cached, L2-normalized complaint embedding for FAISS."""
+        if text not in self.vector_cache:
+            raw_vector = self.model.encode([text])
+            vector = np.array(raw_vector, dtype=np.float32)
+            faiss.normalize_L2(vector)
+            self.vector_cache[text] = vector
+        return self.vector_cache[text]
 
     def check_duplicate(self, ticket_id: str, text: str, category: str = None, threshold: float = 0.54, min_floor: float = 0.30) -> dict:
         """
@@ -53,13 +61,7 @@ class DeduplicationEngine:
         - Between 'min_floor' and 'threshold': Low confidence relationship (for debugging).
         - Below 'min_floor': Zero relationship. Completely dropped.
         """
-        if text in self.vector_cache:
-            vector = self.vector_cache[text]
-        else:
-            raw_vector = self.model.encode([text])
-            vector = np.array(raw_vector, dtype=np.float32)
-            faiss.normalize_L2(vector)
-            self.vector_cache[text] = vector
+        vector = self.embed(text)
         
         is_duplicate = False
         matched_ticket_id = None
